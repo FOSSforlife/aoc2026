@@ -37,12 +37,8 @@
       :total-dist))
 
 (defn rearrange [s]
-  (->> [(filter #(= % \r) s)
-        (filter #(= % \v) s)
-        (filter #(= % \b) s)
-        (filter #(= % \g) s)
-        (filter #(= % \y) s)
-        (filter #(= % \o) s)]
+  (->> (for [c [\r \v \b \g \y \o]]
+         (filter #(= % c) s)) 
        flatten
        (str/join "")))
 
